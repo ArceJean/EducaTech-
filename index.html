@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EducaTech Instituto Superior: programas técnicos superiores de Desarrollo de Software, Administración de Empresas y Redes y Telecomunicaciones. Regístrate y recibe información.">
+  <title>EducaTech Instituto Superior | Forma tu futuro</title>
+
+  <!-- 1) FRAMEWORK CSS: Bootstrap 5 (sistema de grillas, botones, tarjetas, formulario, menú, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- 2) HOJA DE ESTILOS EXTERNA: estilos globales y reutilizables del sitio -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- 3) HOJA DE ESTILOS INTERNA: paleta de marca y ajustes propios de esta página -->
+  <style>
+    :root {
+      --et-azul-oscuro: #0b2a4a;
+      --et-azul: #1d6fe0;
+      --et-verde: #16a34a;
+      --et-gris: #f4f7fb;
+      --et-texto: #1f2937;
+    }
+    /* Si existe img/hero.jpg se muestra sobre el degradado; si no, solo se ve el degradado.
+       La ruta es relativa a ESTE archivo (index.html), por eso es "img/" y no "../img/". */
+    .hero__visual {
+      background-image:
+        linear-gradient(135deg, rgba(29, 111, 224, .88), rgba(11, 42, 74, .95)),
+        url("img/hero.jpg");
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#menu-principal" data-bs-root-margin="0px 0px -55%" tabindex="0">
+
+  <a class="visually-hidden-focusable salto" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== ENCABEZADO Y NAVEGACIÓN ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top barra" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+          <i class="bi bi-mortarboard-fill fs-2" aria-hidden="true"></i>
+          <span class="marca">
+            <strong>EducaTech</strong>
+            <small>Instituto Superior</small>
+          </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="#beneficios">Beneficios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#programas">Programas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <a class="btn btn-registro" href="#registro">Regístrate</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <main id="contenido">
+
+    <!-- ---------- PORTADA (Flexbox) ---------- -->
+    <section id="inicio" class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero__contenido">
+        <div class="hero__texto">
+          <h1 id="titulo-hero">Forma tu futuro <span>con educación de calidad</span></h1>
+          <p class="lead">Programas técnicos superiores diseñados para impulsar tu desarrollo profesional y personal.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#programas" class="btn btn-primary btn-lg">Conoce nuestros programas</a>
+            <a href="#contacto" class="btn btn-outline-dark btn-lg">Contáctanos</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" role="img" aria-label="Datos destacados de EducaTech">
+          <ul class="hero__datos">
+            <li><strong>+20</strong> años de trayectoria</li>
+            <li><strong>3</strong> programas técnicos</li>
+            <li><strong>90%</strong> de egresados empleados</li>
+            <li><strong>+150</strong> empresas aliadas</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- NOSOTROS ---------- -->
+    <section id="nosotros" class="seccion seccion--gris" aria-labelledby="titulo-nosotros">
+      <div class="container">
+        <h2 id="titulo-nosotros" class="seccion__titulo">Quiénes somos</h2>
+        <p class="seccion__subtitulo">
+          EducaTech es un instituto de educación superior técnica que conecta la formación académica con las
+          necesidades reales de las empresas, con docentes en actividad y un enfoque práctico desde el primer ciclo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- BENEFICIOS (CSS Grid) ---------- -->
+    <section id="beneficios" class="seccion" aria-labelledby="titulo-beneficios">
+      <div class="container">
+        <h2 id="titulo-beneficios" class="seccion__titulo">¿Por qué estudiar con nosotros?</h2>
+        <p class="seccion__subtitulo">Cuatro razones que nos hacen una opción sólida para tu carrera.</p>
+
+        <div class="beneficios">
+          <article class="beneficio">
+            <div class="beneficio__icono"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
+            <h3 class="h5">Educación de calidad</h3>
+            <p>Docentes experimentados y programas actualizados con la industria.</p>
+          </article>
+          <article class="beneficio">
+            <div class="beneficio__icono"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></div>
+            <h3 class="h5">Oportunidades reales</h3>
+            <p>Convenios con empresas y bolsa de trabajo para egresados.</p>
+          </article>
+          <article class="beneficio">
+            <div class="beneficio__icono"><i class="bi bi-laptop" aria-hidden="true"></i></div>
+            <h3 class="h5">Modalidad flexible</h3>
+            <p>Estudia en turnos presencial, semipresencial o virtual según tu tiempo.</p>
+          </article>
+          <article class="beneficio">
+            <div class="beneficio__icono"><i class="bi bi-people" aria-hidden="true"></i></div>
+            <h3 class="h5">Acompañamiento</h3>
+            <p>Tutoría y orientación académica durante toda tu formación.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PROGRAMAS (Bootstrap card + CSS Grid) ---------- -->
+    <section id="programas" class="seccion seccion--gris" aria-labelledby="titulo-programas">
+      <div class="container">
+        <h2 id="titulo-programas" class="seccion__titulo">Nuestros programas</h2>
+        <p class="seccion__subtitulo">Elige tu carrera técnica y pide información con un solo clic.</p>
+
+        <div class="programas">
+          <article class="card programa" data-area="software">
+            <div class="programa__cabecera"><i class="bi bi-code-slash" aria-hidden="true"></i></div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Desarrollo de Software</h3>
+              <p class="card-text">Aprende a crear soluciones de software modernas con las tecnologías más demandadas.</p>
+              <span class="badge text-bg-light mb-3 align-self-start">6 ciclos · Presencial / Virtual</span>
+              <button type="button" class="btn btn-primary mt-auto" data-programa="Desarrollo de Software">Más información</button>
+            </div>
+          </article>
+
+          <article class="card programa" data-area="empresas">
+            <div class="programa__cabecera"><i class="bi bi-briefcase" aria-hidden="true"></i></div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Administración de Empresas</h3>
+              <p class="card-text">Gestiona organizaciones con visión estratégica, liderazgo y herramientas digitales.</p>
+              <span class="badge text-bg-light mb-3 align-self-start">6 ciclos · Semipresencial</span>
+              <button type="button" class="btn btn-primary mt-auto" data-programa="Administración de Empresas">Más información</button>
+            </div>
+          </article>
+
+          <article class="card programa" data-area="redes">
+            <div class="programa__cabecera"><i class="bi bi-hdd-network" aria-hidden="true"></i></div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Redes y Telecomunicaciones</h3>
+              <p class="card-text">Diseña, configura y protege redes de datos y sistemas de comunicación.</p>
+              <span class="badge text-bg-light mb-3 align-self-start">6 ciclos · Presencial</span>
+              <button type="button" class="btn btn-primary mt-auto" data-programa="Redes y Telecomunicaciones">Más información</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- REGISTRO (Grid de Bootstrap + formulario) ---------- -->
+    <section id="registro" class="seccion" aria-labelledby="titulo-registro">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+
+          <div class="col-lg-5">
+            <h2 id="titulo-registro" class="seccion__titulo text-lg-start">Regístrate ahora</h2>
+            <p class="text-secondary">
+              Déjanos tus datos y un asesor académico se comunicará contigo para resolver tus dudas sobre
+              admisión, costos y horarios.
+            </p>
+            <ul class="pasos">
+              <li><span>1</span> Completa el formulario con tus datos.</li>
+              <li><span>2</span> Revisaremos tu solicitud y te contactaremos.</li>
+              <li><span>3</span> Recibe información personalizada del programa.</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <form id="form-registro" class="formulario" method="post" action="#" novalidate>
+              <div id="alerta-formulario" role="alert" aria-live="polite"></div>
+
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="nombre" class="form-label requerido">Nombre completo</label>
+                  <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" autocomplete="name" maxlength="60">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="correo" class="form-label requerido">Correo electrónico</label>
+                  <input type="email" class="form-control" id="correo" name="correo" placeholder="correo@ejemplo.com" autocomplete="email">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="telefono" class="form-label requerido">Teléfono (celular)</label>
+                  <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="987 654 321" autocomplete="tel" inputmode="numeric">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="edad" class="form-label requerido">Edad</label>
+                  <input type="number" class="form-control" id="edad" name="edad" placeholder="18" min="16" max="65">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-8">
+                  <label for="programa" class="form-label requerido">Programa de interés</label>
+                  <select class="form-select" id="programa" name="programa">
+                    <option value="">Selecciona un programa</option>
+                    <option>Desarrollo de Software</option>
+                    <option>Administración de Empresas</option>
+                    <option>Redes y Telecomunicaciones</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-12">
+                  <fieldset id="grupo-modalidad">
+                    <legend class="form-label requerido fs-6">Modalidad preferida</legend>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="modalidad" id="mod-presencial" value="Presencial">
+                      <label class="form-check-label" for="mod-presencial">Presencial</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="modalidad" id="mod-semi" value="Semipresencial">
+                      <label class="form-check-label" for="mod-semi">Semipresencial</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="modalidad" id="mod-virtual" value="Virtual">
+                      <label class="form-check-label" for="mod-virtual">Virtual</label>
+                    </div>
+                    <div class="text-danger small mt-1" id="error-modalidad" hidden></div>
+                  </fieldset>
+                </div>
+
+                <div class="col-12">
+                  <label for="consulta" class="form-label">Consulta (opcional)</label>
+                  <textarea class="form-control" id="consulta" name="consulta" rows="3" maxlength="200" placeholder="¿Algo que quieras preguntarnos?"></textarea>
+                  <div class="contador"><span id="contador-consulta">0</span> / 200 caracteres</div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="terminos" name="terminos" value="si">
+                    <label class="form-check-label" for="terminos">
+                      Acepto los <a href="#registro">términos y condiciones</a> y el tratamiento de mis datos.
+                    </label>
+                    <div class="text-danger small mt-1" id="error-terminos" hidden></div>
+                  </div>
+                  <div class="form-check mt-2">
+                    <input class="form-check-input" type="checkbox" id="boletin" name="boletin" value="si">
+                    <label class="form-check-label" for="boletin">Quiero recibir novedades por correo (opcional).</label>
+                  </div>
+                </div>
+
+                <div class="col-12 d-grid d-sm-flex gap-2">
+                  <button type="submit" class="btn btn-registro btn-lg" id="btn-enviar">Enviar registro</button>
+                  <button type="reset" class="btn btn-outline-secondary btn-lg" id="btn-limpiar">Limpiar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA (CSS Grid) ===================== -->
+  <footer id="contacto" class="pie">
+    <div class="container">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> EducaTech <small>Instituto Superior</small></p>
+          <p>Formamos profesionales técnicos con valores, capaces de transformar su entorno.</p>
+        </div>
+
+        <nav aria-label="Enlaces rápidos">
+          <h2 class="pie__titulo">Enlaces rápidos</h2>
+          <ul class="list-unstyled">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#programas">Programas</a></li>
+          </ul>
+        </nav>
+
+        <address>
+          <h2 class="pie__titulo">Contáctanos</h2>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Av. Siempre Viva 123, Ciudad</li>
+            <li><i class="bi bi-telephone" aria-hidden="true"></i> <a href="tel:+51123456789">(01) 123 4567</a></li>
+            <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:info@educatech.edu.pe">info@educatech.edu.pe</a></li>
+          </ul>
+        </address>
+
+        <div>
+          <h2 class="pie__titulo">Síguenos</h2>
+          <p>Mantente conectado con nuestras novedades.</p>
+          <div class="pie__redes">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <p class="pie__legal">© <span id="anio">2026</span> EducaTech Instituto Superior. Todos los derechos reservados. Sitio de demostración académica.</p>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button type="button" class="subir" id="btn-subir" aria-label="Volver al inicio de la página">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ===================== MODAL DE CONFIRMACIÓN (Bootstrap) ===================== -->
+  <div class="modal fade" id="modal-confirmacion" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="modal-titulo">
+            <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i> ¡Registro recibido!
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-saludo"></p>
+          <dl class="row resumen" id="modal-resumen"></dl>
+
+          <h3 class="fs-6 mt-4">Simulación del procesamiento en el servidor</h3>
+          <ul class="nav nav-pills mb-2" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="pestana-post" data-bs-toggle="pill" data-bs-target="#panel-post" type="button" role="tab" aria-controls="panel-post" aria-selected="true">Método POST (usado)</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="pestana-get" data-bs-toggle="pill" data-bs-target="#panel-get" type="button" role="tab" aria-controls="panel-get" aria-selected="false">Equivalente GET</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="panel-post" role="tabpanel" aria-labelledby="pestana-post" tabindex="0">
+              <pre class="salida" id="salida-post"></pre>
+              <p class="small text-secondary mb-0">Los datos viajan en el <strong>cuerpo</strong> de la petición: no se ven en la URL, por eso es el método adecuado para datos personales.</p>
+            </div>
+            <div class="tab-pane fade" id="panel-get" role="tabpanel" aria-labelledby="pestana-get" tabindex="0">
+              <pre class="salida" id="salida-get"></pre>
+              <p class="small text-secondary mb-0">Con GET los datos van en la <strong>URL</strong> (query string): quedan en el historial y en registros del servidor. Sirve para búsquedas, no para registros.</p>
+            </div>
+          </div>
+          <p class="small text-secondary mt-3 mb-0" id="modal-almacen"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (menú colapsable, scrollspy, modal, pestañas) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script externo propio: validación e interactividad -->
+  <script src="js/script.js"></script>
+</body>
+</html>

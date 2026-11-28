@@ -1,0 +1,524 @@
+/* =========================================================
+   EducaTech Instituto Superior — Hoja de estilos EXTERNA
+   Las variables de color (--et-*) se definen en la hoja
+   interna de index.html (paleta de marca de esta página).
+   ========================================================= */
+
+
+/* ---------- 1. BASE: selectores de elemento ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;          /* evita que la barra fija tape los títulos */
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--et-texto);
+  line-height: 1.6;
+  background-color: #fff;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+a {
+  transition: color .2s ease;
+}
+
+/* Enlace "Saltar al contenido" (accesibilidad por teclado) */
+.salto:focus {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 2000;
+  padding: .5rem 1rem;
+  background: #fff;
+  color: var(--et-azul-oscuro);
+  border-radius: .5rem;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--et-azul);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 2. BARRA DE NAVEGACIÓN (Flexbox de Bootstrap + estilos propios) ---------- */
+.barra {
+  background-color: var(--et-azul-oscuro);
+  padding-block: .9rem;
+  transition: padding .3s ease, box-shadow .3s ease;
+}
+
+.barra--scroll {                      /* clase que añade JavaScript al hacer scroll */
+  padding-block: .45rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+}
+
+.marca {                              /* logo en dos líneas */
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marca small {
+  font-size: .7rem;
+  opacity: .8;
+}
+
+.barra .nav-link {                    /* selector descendiente */
+  position: relative;
+  color: rgba(255, 255, 255, .85);
+  font-weight: 500;
+}
+
+.barra .nav-link:hover,
+.barra .nav-link.active {             /* seudoclase :hover + clase compuesta */
+  color: #fff;
+}
+
+.barra .nav-link::after {             /* seudoelemento: subrayado animado */
+  content: "";
+  position: absolute;
+  left: .5rem;
+  right: .5rem;
+  bottom: .2rem;
+  height: 2px;
+  background-color: var(--et-verde);
+  transform: scaleX(0);
+  transition: transform .25s ease;
+}
+
+.barra .nav-link:hover::after,
+.barra .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.btn-registro {                       /* botón de acción principal (verde) */
+  background-color: var(--et-verde);
+  border-color: var(--et-verde);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-registro:hover,
+.btn-registro:focus {
+  background-color: #12843b;
+  border-color: #12843b;
+  color: #fff;
+}
+
+
+/* ---------- 3. PORTADA: FLEXBOX ---------- */
+.hero {
+  padding: 8rem 0 4.5rem;
+  background: linear-gradient(135deg, #eaf2ff 0%, #ffffff 65%);
+}
+
+.hero__contenido {
+  display: flex;                      /* FLEXBOX: texto a la izquierda, datos a la derecha */
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;                    /* en móvil se apilan */
+  gap: 3rem;
+}
+
+.hero__texto {
+  flex: 1 1 380px;
+  max-width: 560px;
+}
+
+.hero__texto h1 {
+  font-size: clamp(2rem, 4vw + 1rem, 3.4rem);   /* tipografía fluida */
+  font-weight: 800;
+  color: var(--et-azul-oscuro);
+}
+
+.hero__texto h1 span {
+  display: block;
+  color: var(--et-azul);
+}
+
+.hero__texto .lead {
+  margin: 1.25rem 0 1.75rem;
+  color: #4b5563;
+}
+
+.hero__visual {
+  flex: 1 1 340px;
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 20px 45px rgba(11, 42, 74, .25);
+}
+
+.hero__datos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.hero__datos li {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: #fff;
+  background-color: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 1rem;
+}
+
+.hero__datos strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+
+/* ---------- 4. SECCIONES GENERALES ---------- */
+.seccion {
+  padding: 4.5rem 0;
+}
+
+.seccion--gris {
+  background-color: var(--et-gris);
+}
+
+.seccion__titulo {
+  margin-bottom: .75rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--et-azul-oscuro);
+}
+
+.seccion__subtitulo {
+  max-width: 680px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  color: #5b6573;
+}
+
+
+/* ---------- 5. BENEFICIOS: CSS GRID ---------- */
+.beneficios {
+  display: grid;                      /* GRID: columnas que se ajustan solas al ancho */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.beneficio {
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background-color: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 1rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.beneficio:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(11, 42, 74, .12);
+}
+
+.beneficio p {
+  margin-bottom: 0;
+  color: #5b6573;
+}
+
+.beneficio__icono {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1rem;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  background-color: #e8f0fe;
+  color: var(--et-azul);
+}
+
+/* Seudoclase :nth-child para dar un color distinto a cada ícono */
+.beneficio:nth-child(2) .beneficio__icono { background-color: #e3f6ea; color: var(--et-verde); }
+.beneficio:nth-child(3) .beneficio__icono { background-color: #fff3d6; color: #d98a00; }
+.beneficio:nth-child(4) .beneficio__icono { background-color: #efe7fb; color: #7c3aed; }
+
+
+/* ---------- 6. PROGRAMAS: GRID + tarjetas de Bootstrap ---------- */
+.programas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.programa {
+  overflow: hidden;
+  border: 1px solid #e5eaf2;
+  border-radius: 1rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.programa:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(11, 42, 74, .15);
+}
+
+.programa__cabecera {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  color: #fff;
+}
+
+/* Selector de ATRIBUTO: color de cabecera según el área */
+.programa[data-area="software"] .programa__cabecera { background: linear-gradient(135deg, #1d6fe0, #0b2a4a); }
+.programa[data-area="empresas"] .programa__cabecera { background: linear-gradient(135deg, #16a34a, #0b4a2a); }
+.programa[data-area="redes"]    .programa__cabecera { background: linear-gradient(135deg, #7c3aed, #2e1065); }
+
+.programa--elegido {                  /* clase que añade JavaScript al elegir un programa */
+  outline: 3px solid var(--et-verde);
+}
+
+
+/* ---------- 7. REGISTRO ---------- */
+.pasos {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: flex;                      /* FLEXBOX en columna */
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pasos li {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+
+.pasos span {
+  flex: 0 0 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--et-azul);
+  border-radius: 50%;
+}
+
+.formulario {
+  padding: 2rem;
+  background-color: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 40px rgba(11, 42, 74, .1);
+}
+
+.formulario .form-label {
+  font-weight: 600;
+}
+
+.requerido::after {                   /* asterisco en campos obligatorios */
+  content: " *";
+  color: #dc2626;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.contador {
+  margin-top: .25rem;
+  font-size: .8rem;
+  color: #6b7280;
+}
+
+.contador--limite {                   /* JavaScript la añade al acercarse al máximo */
+  color: #dc2626;
+  font-weight: 600;
+}
+
+#alerta-formulario:not(:empty) {      /* seudoclase :not() + selector de id */
+  margin-bottom: 1.25rem;
+}
+
+
+/* ---------- 8. MODAL: resumen y salida simulada ---------- */
+.resumen dt {
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.resumen dd {
+  margin-bottom: .35rem;
+}
+
+.salida {
+  margin: 0 0 .75rem;
+  padding: 1rem;
+  font-size: .85rem;
+  color: #e5e7eb;
+  background-color: #111827;
+  border-radius: .75rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+
+/* ---------- 9. PIE DE PÁGINA: GRID ---------- */
+.pie {
+  padding: 3.5rem 0 1.5rem;
+  color: rgba(255, 255, 255, .8);
+  background-color: var(--et-azul-oscuro);
+}
+
+.pie__rejilla {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1fr;
+  gap: 2rem;
+}
+
+.pie__marca {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pie__marca small {
+  font-size: .75rem;
+  font-weight: 400;
+  opacity: .75;
+}
+
+.pie__titulo {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pie address {
+  margin: 0;
+}
+
+.pie li {
+  margin-bottom: .5rem;
+}
+
+.pie a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.pie__redes {
+  display: flex;
+  gap: .75rem;
+}
+
+.pie__redes a {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, .12);
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.pie__redes a:hover {
+  background-color: var(--et-azul);
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+.pie__legal {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  font-size: .85rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+
+/* ---------- 10. BOTÓN VOLVER ARRIBA ---------- */
+.subir {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1030;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background-color: var(--et-azul);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease, transform .2s ease;
+}
+
+.subir.visible {                      /* JavaScript la añade al bajar la página */
+  opacity: 1;
+  visibility: visible;
+}
+
+.subir:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ---------- 11. DISEÑO ADAPTABLE (media queries) ---------- */
+@media (max-width: 991.98px) {        /* tableta */
+  .programas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pie__rejilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero {
+    padding-top: 7rem;
+  }
+}
+
+@media (max-width: 575.98px) {        /* celular */
+  .programas,
+  .pie__rejilla {
+    grid-template-columns: 1fr;
+  }
+  .hero__datos {
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+  }
+  .formulario {
+    padding: 1.25rem;
+  }
+  .seccion {
+    padding: 3rem 0;
+  }
+}
+
+/* Respeta a quien prefiere menos animación */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
